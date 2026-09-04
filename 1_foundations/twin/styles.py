@@ -1,87 +1,212 @@
-"""Styling constants for the digital twin Gradio app."""
 
-GOLD = "#ecad0a"
-BLUE = "#209dd7"
-PURPLE = "#753991"
+"""One Piece-inspired styling constants for the Digital Twin Gradio app."""
 
+# ---------- Theme palette ----------
+OCEAN = "#071A2B"
+OCEAN_DEEP = "#04111D"
+RED = "#C62828"
+RED_DARK = "#8E1B1B"
+GOLD = "#F2C14E"
+GOLD_BRIGHT = "#FFD166"
+PARCHMENT = "#F3E3B3"
+PARCHMENT_DARK = "#D7C18A"
+INK = "#17130D"
+WHITE = "#F8F4E8"
+MUTED = "#AFA58D"
+WOOD = "#5C3A21"
+BORDER = "#8A6A38"
+
+# ---------- Example prompts ----------
 EXAMPLES = [
-    "Tell me about your background and experience.",
-    "What kinds of projects are you working on now?",
+    "Tell me about your background and journey.",
+    "What projects are you currently working on?",
     "What are your strongest technical skills?",
-    "How can I get in touch with you?",
+    "What is your vision for the future?",
 ]
 
+
 CSS = """
+/* =========================================================
+   GRAND LINE — Digital Twin
+   One Piece-inspired pirate / adventure aesthetic
+   ========================================================= */
+
 :root {
-  --twin-gold: #ecad0a;
-  --twin-blue: #209dd7;
-  --twin-purple: #753991;
-  --twin-bg: #0d0d10;
-  --twin-surface: #16161b;
-  --twin-surface-2: #1c1c22;
-  --twin-border: #2a2a32;
-  --twin-border-strong: #3a3a44;
-  --twin-text: #ececef;
-  --twin-muted: #8c8c95;
+  --twin-ocean: #071A2B;
+  --twin-ocean-deep: #04111D;
+
+  --twin-red: #C62828;
+  --twin-red-dark: #8E1B1B;
+
+  --twin-gold: #F2C14E;
+  --twin-gold-bright: #FFD166;
+
+  --twin-parchment: #F3E3B3;
+  --twin-parchment-dark: #D7C18A;
+
+  --twin-ink: #17130D;
+  --twin-text: #F8F4E8;
+  --twin-muted: #AFA58D;
+
+  --twin-wood: #5C3A21;
+  --twin-border: #8A6A38;
+
+  --twin-surface: #0B2236;
+  --twin-surface-2: #102D43;
 }
 
-/* Light mode: Gradio adds `.dark` to <body> when dark; absence = light.
-   Only the neutral palette flips — gold/blue/purple accents stay identical. */
-body:not(.dark) {
-  --twin-bg: #f4f4f6;
-  --twin-surface: #ffffff;
-  --twin-surface-2: #ededf0;
-  --twin-border: #dcdce2;
-  --twin-border-strong: #b8b8c0;
-  --twin-text: #1a1a20;
-  --twin-muted: #6a6a72;
-}
 
-footer, .built-with, .show-api, .api-docs { display: none !important; }
+/* ---------- Global ---------- */
 
-html, body, gradio-app { background: var(--twin-bg) !important; }
+html,
+body,
+gradio-app {
+  background:
+    radial-gradient(
+      circle at 50% -20%,
+      #123A55 0%,
+      var(--twin-ocean) 45%,
+      var(--twin-ocean-deep) 100%
+    ) !important;
 
-/* ---------- Stable layout ---------- */
-.gradio-container {
-  background: var(--twin-bg) !important;
   color: var(--twin-text) !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-  width: 100% !important;
-  max-width: 880px !important;
-  min-width: 0 !important;
-  margin: 0 auto !important;
-  padding: 32px 24px 48px !important;
 }
-.gradio-container .main, .gradio-container .contain, .gradio-container .wrap {
+
+
+/* ---------- Main container ---------- */
+
+.gradio-container {
+  background: transparent !important;
+  color: var(--twin-text) !important;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif !important;
+
+  width: 100% !important;
+  max-width: 920px !important;
+  min-width: 0 !important;
+
+  margin: 0 auto !important;
+  padding: 34px 24px 50px !important;
+}
+
+.gradio-container .main,
+.gradio-container .contain,
+.gradio-container .wrap {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
 }
-.gradio-container * { min-width: 0; }
 
-/* ---------- Title ---------- */
+.gradio-container * {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   TITLE — WANTED POSTER / GRAND LINE IDENTITY
+   ========================================================= */
+
 .gradio-container h1 {
-  color: var(--twin-text) !important;
-  font-size: 26px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
-  border-left: 3px solid var(--twin-gold);
-  padding-left: 12px !important;
-  margin: 4px 0 8px !important;
-  text-align: left !important;
+  position: relative;
+
+  color: var(--twin-gold-bright) !important;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif !important;
+
+  font-size: 32px !important;
+  font-weight: 900 !important;
+
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+
+  text-align: center !important;
+
+  margin: 4px 0 20px !important;
+  padding: 18px 20px !important;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(92, 58, 33, 0.55),
+      rgba(45, 28, 16, 0.45)
+    ) !important;
+
+  border: 2px solid var(--twin-gold) !important;
+
+  box-shadow:
+    0 0 0 4px rgba(242, 193, 78, 0.08),
+    0 8px 30px rgba(0, 0, 0, 0.35) !important;
 }
 
-/* ---------- Sharp corners on structural pieces ---------- */
-.chatbot, .chatbot *, .block, .form,
-button, input, textarea,
+
+/* Decorative title lines */
+
+.gradio-container h1::before,
+.gradio-container h1::after {
+  content: "⚓";
+  color: var(--twin-red);
+  margin: 0 18px;
+}
+
+
+/* =========================================================
+   STRUCTURAL ELEMENTS
+   ========================================================= */
+
+.chatbot,
+.chatbot *,
+.block,
+.form,
+button,
+input,
+textarea,
 .examples button {
-  border-radius: 0 !important;
+  border-radius: 4px !important;
 }
 
-/* ---------- Block surfaces ---------- */
-.block, .form { background: transparent !important; box-shadow: none !important; }
+.block,
+.form {
+  background: transparent !important;
+  box-shadow: none !important;
+}
 
-/* ---------- Hide the Chatbot label / header strip ---------- */
+
+/* =========================================================
+   CHATBOT FRAME
+   ========================================================= */
+
+.chatbot,
+.chatbot.block {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(16, 45, 67, 0.97),
+      rgba(7, 26, 43, 0.98)
+    ) !important;
+
+  border: 2px solid var(--twin-border) !important;
+
+  min-height: 460px !important;
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.35),
+    inset 0 0 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.chatbot .placeholder,
+.chatbot .placeholder * {
+  color: var(--twin-muted) !important;
+}
+
+
+/* ---------- Hide default Gradio chatbot label ---------- */
+
 .chatbot > .block-label,
 .chatbot > label,
 .chatbot .label-wrap,
@@ -90,65 +215,92 @@ button, input, textarea,
   display: none !important;
 }
 
-/* ---------- Chatbot frame ---------- */
-.chatbot, .chatbot.block {
-  background: var(--twin-surface) !important;
-  border: 1px solid var(--twin-border) !important;
-  min-height: 460px !important;
-  box-shadow: none !important;
-}
-.chatbot .placeholder, .chatbot .placeholder * { color: var(--twin-muted) !important; }
 
-/* ---------- Message rows: strip parent backgrounds ---------- */
+/* =========================================================
+   MESSAGE ROWS
+   ========================================================= */
+
 .message-row,
 .message-row > div,
 .message-row .role,
-.message-wrap, .bubble-wrap {
+.message-wrap,
+.bubble-wrap {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 
-/* ---------- Reset borders on every bubble variant first ---------- */
+
+/* ---------- Base message ---------- */
+
 .message-row .message,
 .message-row .message-bubble,
 .message-row .bubble {
   border: 0 !important;
   box-shadow: none !important;
-  padding: 6px 10px !important;
+
+  padding: 10px 14px !important;
+
+  font-size: 15px !important;
+  line-height: 1.6 !important;
 }
 
-/* ---------- Bubble backgrounds (broad to cover Gradio variants) ---------- */
+
+/* =========================================================
+   USER MESSAGE
+   ========================================================= */
+
 .message-row.user-row .message,
 .message-row.user-row .message-bubble,
 .message-row.user-row .bubble,
 .message-row[data-role="user"] .message,
 .message-row[data-role="user"] .message-bubble {
-  background: var(--twin-blue) !important;
-  color: #ffffff !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--twin-red),
+      var(--twin-red-dark)
+    ) !important;
+
+  color: #FFFFFF !important;
+
+  border: 1px solid #E04A4A !important;
+
+  box-shadow:
+    0 4px 12px rgba(198, 40, 40, 0.18) !important;
 }
+
+
+/* =========================================================
+   DIGITAL TWIN / ASSISTANT MESSAGE
+   ========================================================= */
 
 .message-row.bot-row .message,
 .message-row.bot-row .message-bubble,
 .message-row.bot-row .bubble,
 .message-row[data-role="assistant"] .message,
 .message-row[data-role="assistant"] .message-bubble {
-  background: var(--twin-surface-2) !important;
-  color: var(--twin-text) !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(243, 227, 179, 0.96),
+      rgba(215, 193, 138, 0.96)
+    ) !important;
+
+  color: var(--twin-ink) !important;
+
+  border: 1px solid var(--twin-gold) !important;
+
+  border-left: 5px solid var(--twin-red) !important;
+
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, 0.22) !important;
 }
 
-/* ---------- Purple stripe ----------
-   Apply to every common bubble class for assistant rows (we don't know which
-   one the running Gradio uses), then suppress on any *nested* instance so the
-   stripe lands on the outermost matching element only — exactly one stripe. */
-.message-row.bot-row .message,
-.message-row.bot-row .bubble,
-.message-row.bot-row .message-bubble,
-.message-row[data-role="assistant"] .message,
-.message-row[data-role="assistant"] .bubble,
-.message-row[data-role="assistant"] .message-bubble {
-  border-left: 2px solid var(--twin-purple) !important;
-}
+
+/* Prevent nested bubbles from creating multiple borders */
 
 .message-row.bot-row .message .message,
 .message-row.bot-row .message .bubble,
@@ -161,97 +313,178 @@ button, input, textarea,
 .message-row.bot-row .message-bubble .message-bubble,
 .message-row[data-role="assistant"] .message .message,
 .message-row[data-role="assistant"] .message .bubble,
-.message-row[data-role="assistant"] .message .message-bubble,
-.message-row[data-role="assistant"] .bubble .message,
-.message-row[data-role="assistant"] .bubble .bubble,
-.message-row[data-role="assistant"] .bubble .message-bubble,
-.message-row[data-role="assistant"] .message-bubble .message,
-.message-row[data-role="assistant"] .message-bubble .bubble,
-.message-row[data-role="assistant"] .message-bubble .message-bubble {
+.message-row[data-role="assistant"] .message .message-bubble {
   border-left: 0 !important;
 }
 
-/* ---------- Uniform font size in bubbles ----------
-   The "first paragraph different size" was caused by a leaky `.prose p:first-of-type`
-   selector. Force every paragraph in a bubble to the same size. */
+
+/* =========================================================
+   MESSAGE TYPOGRAPHY
+   ========================================================= */
+
 .message-row .message,
 .message-row .message-bubble,
 .message-row .bubble {
-  font-size: 14px !important;
-  line-height: 1.55 !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
 }
+
 .message-row .message p,
 .message-row .message-bubble p,
 .message-row .bubble p,
 .message-row .prose p {
-  font-size: 14px !important;
-  line-height: 1.55 !important;
-  margin: 0 0 8px !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+
+  margin: 0 0 9px !important;
   color: inherit !important;
 }
+
 .message-row .message p:last-child,
 .message-row .message-bubble p:last-child,
 .message-row .bubble p:last-child,
-.message-row .prose p:last-child { margin-bottom: 0 !important; }
+.message-row .prose p:last-child {
+  margin-bottom: 0 !important;
+}
 
-/* Strip stray internal borders/backgrounds from anything inside a bubble */
+
+/* Strip unwanted internal styling */
+
 .message-row .message *,
 .message-row .message-bubble *,
 .message-row .bubble * {
   background: transparent !important;
-  border-color: transparent !important;
   box-shadow: none !important;
   color: inherit !important;
 }
+
+
+/* Links */
+
 .message-row .message a,
 .message-row .message-bubble a {
-  color: var(--twin-gold) !important;
+  color: var(--twin-red-dark) !important;
+  font-weight: 700 !important;
   text-decoration: underline;
 }
 
-/* ---------- Input row alignment ---------- */
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
 .input-row,
 .gr-input-row,
 .chat-input-row,
-form[class*="input"] { align-items: stretch !important; }
-
-textarea, input[type="text"] {
-  background: var(--twin-surface) !important;
-  border: 1px solid var(--twin-border) !important;
-  color: var(--twin-text) !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 14px !important;
-  padding: 12px 14px !important;
-  line-height: 1.4 !important;
-  min-height: 48px !important;
+form[class*="input"] {
+  align-items: stretch !important;
 }
-textarea:focus, input[type="text"]:focus {
+
+
+textarea,
+input[type="text"] {
+
+  background:
+    rgba(4, 17, 29, 0.95) !important;
+
+  border: 2px solid var(--twin-border) !important;
+
+  color: var(--twin-text) !important;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif !important;
+
+  font-size: 15px !important;
+
+  padding: 13px 15px !important;
+
+  line-height: 1.45 !important;
+
+  min-height: 50px !important;
+}
+
+
+textarea:focus,
+input[type="text"]:focus {
+
   border-color: var(--twin-gold) !important;
-  outline: none !important;
-  box-shadow: 0 0 0 1px var(--twin-gold) !important;
-}
-textarea::placeholder, input::placeholder { color: var(--twin-muted) !important; }
 
-/* ---------- Buttons ---------- */
+  outline: none !important;
+
+  box-shadow:
+    0 0 0 2px rgba(242, 193, 78, 0.18) !important;
+}
+
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--twin-muted) !important;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
 button {
-  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace !important;
-  letter-spacing: 0.12em !important;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif !important;
+
+  letter-spacing: 0.08em !important;
+
   text-transform: uppercase !important;
+
   font-size: 11px !important;
-  font-weight: 600 !important;
+
+  font-weight: 700 !important;
+
   border: 1px solid var(--twin-border) !important;
-  background: transparent !important;
-  color: var(--twin-text) !important;
+
+  background:
+    rgba(11, 34, 54, 0.9) !important;
+
+  color: var(--twin-gold-bright) !important;
+
   padding: 0 16px !important;
+
   min-height: 48px !important;
+
   align-self: stretch !important;
+
   display: inline-flex !important;
+
   align-items: center !important;
   justify-content: center !important;
+
   cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+
+  transition:
+    all 0.18s ease !important;
 }
-button:hover { border-color: var(--twin-gold) !important; color: var(--twin-gold) !important; }
+
+
+button:hover {
+
+  background:
+    var(--twin-red) !important;
+
+  border-color:
+    var(--twin-gold) !important;
+
+  color:
+    #FFFFFF !important;
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* ---------- Primary / Send button ---------- */
 
 button.primary,
 button[variant="primary"],
@@ -259,124 +492,345 @@ button.submit,
 button.submit-button,
 .submit-button,
 button.lg.primary {
-  background: var(--twin-gold) !important;
-  border: 1px solid var(--twin-gold) !important;
-  color: #111111 !important;
-  min-height: 48px !important;
-  align-self: stretch !important;
-  padding: 0 14px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--twin-red),
+      var(--twin-red-dark)
+    ) !important;
+
+  border:
+    1px solid var(--twin-gold) !important;
+
+  color:
+    #FFFFFF !important;
+
+  min-height:
+    48px !important;
 }
+
+
 button.primary:hover,
 button.submit:hover,
 .submit-button:hover,
 button.lg.primary:hover {
-  background: #ffc320 !important;
-  border-color: #ffc320 !important;
-  color: #111111 !important;
+
+  background:
+    var(--twin-gold) !important;
+
+  border-color:
+    var(--twin-gold-bright) !important;
+
+  color:
+    var(--twin-ink) !important;
 }
 
-/* ---------- Submit-button icon: center vertically and size correctly ---------- */
+
+/* Submit icon */
+
 button.submit svg,
 button.submit-button svg,
 .submit-button svg,
 button.primary svg,
 button[variant="primary"] svg {
+
   width: 18px !important;
   height: 18px !important;
+
   margin: 0 auto !important;
+
   display: block !important;
+
   align-self: center !important;
-  color: #111111 !important;
-  fill: currentColor !important;
-  stroke: currentColor !important;
+
+  color: currentColor !important;
 }
 
-/* ---------- Examples ---------- */
-.examples, .examples-holder, [data-testid="examples"] {
+
+/* =========================================================
+   EXAMPLE QUESTIONS
+   ========================================================= */
+
+.examples,
+.examples-holder,
+[data-testid="examples"] {
+
   background: transparent !important;
+
   padding: 0 !important;
-  margin-top: 14px !important;
-}
-.examples table, .examples-table { background: transparent !important; border: 0 !important; }
-.examples button, .example, .examples td button, [data-testid="examples"] button {
-  background: var(--twin-surface) !important;
-  border: 1px solid var(--twin-border) !important;
-  color: var(--twin-text) !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  padding: 10px 14px !important;
-  text-align: left !important;
-  min-height: 0 !important;
-  align-self: auto !important;
-  display: inline-block !important;
-}
-.examples button:hover, .example:hover, [data-testid="examples"] button:hover {
-  border-color: var(--twin-blue) !important;
-  color: var(--twin-blue) !important;
-  background: var(--twin-surface) !important;
+
+  margin-top: 18px !important;
 }
 
-/* ---------- Icon buttons (clear, retry, copy) ---------- */
-.icon-button, .chatbot .icon-button {
-  color: var(--twin-muted) !important;
+
+.examples table,
+.examples-table {
+
   background: transparent !important;
+
   border: 0 !important;
-  min-height: 0 !important;
-  align-self: auto !important;
-  padding: 4px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
 }
-.icon-button:hover, .chatbot .icon-button:hover { color: var(--twin-gold) !important; }
 
-/* ---------- Scrollbar ---------- */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--twin-bg); }
-::-webkit-scrollbar-thumb { background: var(--twin-border-strong); }
-::-webkit-scrollbar-thumb:hover { background: var(--twin-purple); }
 
-/* ---------- Selection ---------- */
-::selection { background: var(--twin-gold); color: #111111; }
+.examples button,
+.example,
+.examples td button,
+[data-testid="examples"] button {
 
-/* ---------- Mobile ---------- */
+  background:
+    rgba(11, 34, 54, 0.85) !important;
+
+  border:
+    1px solid var(--twin-border) !important;
+
+  color:
+    var(--twin-parchment) !important;
+
+  text-transform:
+    none !important;
+
+  letter-spacing:
+    0 !important;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif !important;
+
+  font-size:
+    13px !important;
+
+  font-weight:
+    400 !important;
+
+  padding:
+    11px 14px !important;
+
+  text-align:
+    left !important;
+
+  min-height:
+    0 !important;
+
+  display:
+    inline-block !important;
+}
+
+
+.examples button:hover,
+.example:hover,
+[data-testid="examples"] button:hover {
+
+  border-color:
+    var(--twin-gold) !important;
+
+  color:
+    var(--twin-gold-bright) !important;
+
+  background:
+    rgba(198, 40, 40, 0.35) !important;
+}
+
+
+/* =========================================================
+   ICON BUTTONS
+   ========================================================= */
+
+.icon-button,
+.chatbot .icon-button {
+
+  color:
+    var(--twin-muted) !important;
+
+  background:
+    transparent !important;
+
+  border:
+    0 !important;
+
+  min-height:
+    0 !important;
+
+  padding:
+    4px !important;
+
+  display:
+    inline-flex !important;
+
+  align-items:
+    center !important;
+
+  justify-content:
+    center !important;
+}
+
+
+.icon-button:hover,
+.chatbot .icon-button:hover {
+
+  color:
+    var(--twin-gold-bright) !important;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background:
+    var(--twin-ocean-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background:
+    var(--twin-border);
+
+  border:
+    1px solid var(--twin-ocean);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:
+    var(--twin-red);
+}
+
+
+/* =========================================================
+   TEXT SELECTION
+   ========================================================= */
+
+::selection {
+  background:
+    var(--twin-gold);
+
+  color:
+    var(--twin-ink);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
 @media (max-width: 640px) {
-  .gradio-container { padding: 22px 14px 36px !important; }
-  .gradio-container h1 { font-size: 22px !important; }
+
+  .gradio-container {
+    padding:
+      22px 14px 36px !important;
+  }
+
+  .gradio-container h1 {
+    font-size:
+      23px !important;
+
+    padding:
+      14px 10px !important;
+  }
+
+  .gradio-container h1::before,
+  .gradio-container h1::after {
+    margin:
+      0 7px;
+  }
+
+  .message-row .message,
+  .message-row .message-bubble,
+  .message-row .bubble {
+    font-size:
+      14px !important;
+  }
 }
 """
 
+
+# =========================================================
+# JavaScript
+# =========================================================
+
 JS = """
 () => {
-  document.title = 'Digital Twin';
 
+  /* Browser tab identity */
+  document.title = 'Grand Line // Digital Twin';
+
+
+  /* Automatically focus the message field */
   const focusInput = () => {
-    const areas = document.querySelectorAll('textarea');
-    if (areas.length) areas[areas.length - 1].focus();
+
+    const areas =
+      document.querySelectorAll('textarea');
+
+    if (areas.length) {
+      areas[areas.length - 1].focus();
+    }
   };
+
+
   setTimeout(focusInput, 300);
 
-  // Re-focus the message field whenever Gradio re-enables it
-  // (i.e. after the assistant finishes responding).
+
+  /*
+   * Re-focus the message field whenever Gradio
+   * finishes generating a response.
+   */
+
   const watchTextarea = (area) => {
+
     if (area.dataset.twinWatched) return;
+
     area.dataset.twinWatched = '1';
-    let wasDisabled = area.disabled || area.readOnly;
+
+    let wasDisabled =
+      area.disabled || area.readOnly;
+
+
     new MutationObserver(() => {
-      const isDisabled = area.disabled || area.readOnly;
-      if (wasDisabled && !isDisabled) area.focus();
+
+      const isDisabled =
+        area.disabled || area.readOnly;
+
+      if (wasDisabled && !isDisabled) {
+        area.focus();
+      }
+
       wasDisabled = isDisabled;
-    }).observe(area, { attributes: true, attributeFilter: ['disabled', 'readonly'] });
+
+    }).observe(
+      area,
+      {
+        attributes: true,
+        attributeFilter: [
+          'disabled',
+          'readonly'
+        ]
+      }
+    );
   };
 
-  const scan = () => document.querySelectorAll('textarea').forEach(watchTextarea);
+
+  const scan = () =>
+    document
+      .querySelectorAll('textarea')
+      .forEach(watchTextarea);
+
+
   setTimeout(scan, 500);
-  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+
+
+  new MutationObserver(scan)
+    .observe(
+      document.body,
+      {
+        childList: true,
+        subtree: true
+      }
+    );
 }
 """
